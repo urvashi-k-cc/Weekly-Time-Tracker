@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Keka Weekly Time Tracker",
+  "version": "1.2",
+  "description": "Automatically fetches your Keka effective hours and calculates weekly progress",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["https://*.keka.com/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "images/keka-16.png",
+      "32": "images/keka-32.png",
+      "48": "images/keka-48.png",
+      "128": "images/keka-128.png"
+    }
+  },
+  "icons": {
+    "16": "images/keka-16.png",
+    "32": "images/keka-32.png",
+    "48": "images/keka-48.png",
+    "128": "images/keka-128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.keka.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ]
+}
